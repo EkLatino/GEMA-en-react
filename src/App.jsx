@@ -8,12 +8,15 @@ import Prestamos from './pages/Prestamos'
 import Devoluciones from './pages/Devoluciones'
 import Solicitudes from './pages/Solicitudes'
 import Reportes from './pages/Reportes'
+import Registro from './pages/Registro'
+
 
 function App() {
   return (
     <Routes>
       {/* Login: sin encabezado ni menú */}
       <Route path="/" element={<Login />} />
+      <Route path="/registro" element={<Registro />} />   {/* Queda afuera del MainLayout */}
 
       {/* Solo entra quien haya iniciado sesión */}
       <Route element={<RutaProtegida />}>

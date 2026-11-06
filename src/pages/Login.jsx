@@ -90,7 +90,10 @@ function Login() {
 
           <div className="login-acciones">
             <button type="submit" className="btn btn-blanco">Iniciar sesión</button>
-            <button type="button" className="btn btn-borde">Solicitar acceso</button>
+            <button type="button" className="btn btn-borde"
+            onClick={() => navigate('/registro')}
+            >
+              Solicitar acceso</button>
           </div>
         </form>
 

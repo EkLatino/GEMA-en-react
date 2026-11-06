@@ -1,0 +1,45 @@
+ /* ===== Logo ===== */
+ .login-logo {
+    align-self: center;
+    margin-bottom: 32px;
+    padding: 3px 6px;
+    background: #fff;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  
+  .login-logo img {
+    display: block;
+    width: 380px;
+    height: auto;
+  }
+  
+  /* El textarea toma el mismo aspecto que los inputs */
+  .campo textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background: #141414;
+    border: 1px solid #2a2a2a;
+    color: #fff;
+    font: inherit;
+    resize: vertical;
+  }
+  
+  .campo textarea::placeholder {
+    color: #6b6b6b;
+  }
+  
+  /* Enlace de volver */
+  .registro-volver {
+    display: block;
+    margin: 16px auto 0;
+    background: none;
+    border: none;
+    color: #b8c0d4;
+    cursor: pointer;
+    font: inherit;
+  }
+  
+  .registro-volver:hover {
+    text-decoration: underline;
+  }
