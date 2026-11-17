@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import './Login.css'
 import './Registro.css'
 import logo from '../assets/logo-gema.jpg'
+import { supabase } from '../lib/supabaseClient'
 
 function Registro() {
   const navigate = useNavigate()
@@ -15,6 +16,7 @@ function Registro() {
   })
   const [error, setError] = useState('')
   const [enviado, setEnviado] = useState(false)
+  const [enviando, setEnviando] = useState(false)
 
   // Sirve para todos los campos: usa el "name" del input para saber cuál actualizar
   const handleChange = (e) => {
@@ -22,16 +24,30 @@ function Registro() {
     setError('')
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
 
-    if (!datos.nombre.trim() || !datos.correo.trim() || !datos.area.trim()) {
-      setError('Completa los campos obligatorios.')
+    if (!datos.nombre.trim() || !datos.correo.trim() || !datos.clave) {
+      setError('Completa todos los campos.')
+      return
+    }
+    if (datos.clave.length < 8) {
+      setError('La contraseña debe tener mínimo 8 caracteres.')
       return
     }
 
-    // Aquí irá la llamada al backend cuando lo tengas
-    console.log('Solicitud enviada:', datos)
+    setEnviando(true)
+    const { error: errorAuth } = await supabase.auth.signUp({
+      email: datos.correo.trim(),
+      password: datos.clave,
+      options: { data: { nombre_completo: datos.nombre.trim() } },
+    })
+    setEnviando(false)
+
+    if (errorAuth) {
+      setError(errorAuth.message)
+      return
+    }
     setEnviado(true)
   }
 
@@ -46,7 +62,7 @@ function Registro() {
 
           <h1 className="login-titulo registro-titulo">Solicitud enviada</h1>
           <p className="login-subtitulo">
-            Recibimos tu solicitud. Te avisaremos por correo cuando sea aprobada.
+            Recibimos tu solicitud. Confirma tu correo y espera la aprobación del administrador.
           </p>
 
           <div className="login-acciones">
@@ -80,25 +96,25 @@ function Registro() {
           {error && <div className="login-alerta" role="alert">{error}</div>}
 
           <div className="campo">
-            <label htmlFor="nombreNuevo">Nombre completo</label>
+            <label htmlFor="nombre">Nombre completo</label>
             <input
-              id="nombreNuevo"
-              name="nombreNuevo"
+              id="nombre"
+              name="nombre"
               type="text"
               placeholder="Nombre y apellido"
-              value={datos.nombreNuevo}
+              value={datos.nombre}
               onChange={handleChange}
             />
           </div>
 
           <div className="campo">
-            <label htmlFor="correoAsignado">Correo corporativo</label>
+            <label htmlFor="correo">Correo corporativo</label>
             <input
-              id="correoAsignado"
-              name="correoAsignado"
+              id="correo"
+              name="correo"
               type="email"
               placeholder="correo@empresa.com"
-              value={datos.correoAsignado}
+              value={datos.correo}
               onChange={handleChange}
             />
           </div>
@@ -106,17 +122,19 @@ function Registro() {
           <div className="campo">
             <label htmlFor="clave">Crear contraseña</label>
             <input
-                id="clave"
-                name="clave"
-                type="password"
-                placeholder="Mínimo 8 caracteres"
-                value={datos.clave}
-                onChange={handleChange}
+              id="clave"
+              name="clave"
+              type="password"
+              placeholder="Mínimo 8 caracteres"
+              value={datos.clave}
+              onChange={handleChange}
             />
-            </div>
+          </div>
 
           <div className="login-acciones">
-            <button type="submit" className="btn btn-blanco">Enviar solicitud</button>
+            <button type="submit" className="btn btn-blanco" disabled={enviando}>
+              {enviando ? 'Enviando...' : 'Enviar solicitud'}
+            </button>
           </div>
 
           <button
@@ -133,4 +151,4 @@ function Registro() {
   )
 }
 
-export default Registro;
+export default Registro

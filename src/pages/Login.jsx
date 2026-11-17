@@ -2,32 +2,47 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import './Login.css'
 import logo from '../assets/logo-gema.jpg'
-
-const USUARIO_PRUEBA = 'admin@gema.com'
-const CLAVE_PRUEBA = 'Gema2026*'
+import { supabase } from '../lib/supabaseClient'
 
 function Login() {
-    const navigate = useNavigate()
-    const [usuario, setUsuario] = useState('')
-    const [clave, setClave] = useState('') // usuario y clave guardan lo que se escribe.
-    const [error, setError] = useState('') // error guarda el mensaje cuando los datos no coinciden.
-    const [verClave, setVerClave] = useState(false) // controla si la contraseña se ve o no
+  const navigate = useNavigate()
+  const [usuario, setUsuario] = useState('')
+  const [clave, setClave] = useState('') // usuario y clave guardan lo que se escribe.
+  const [error, setError] = useState('') // error guarda el mensaje cuando los datos no coinciden.
+  const [verClave, setVerClave] = useState(false) // controla si la contraseña se ve o no
+  const [enviando, setEnviando] = useState(false) // evita enviar dos veces mientras se verifica
 
-    const handleSubmit = (e) => {
-        e.preventDefault()
-      
-        if (usuario === USUARIO_PRUEBA && clave === CLAVE_PRUEBA) { // Si coinciden, entra al tablero.
-          sessionStorage.setItem('sesion', 'activa') //sessionStorage guarda marca sesión iniciada.Se borra sola al cerrar la pestaña.
-          navigate('/dashboard')
-        } else {
-          setError('Usuario o contraseña incorrectos.') // Si no, muestra el error y se queda en el login.
-        }
-      }
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+
+    if (!usuario.trim() || !clave) {
+      setError('Escribe tu correo y tu contraseña.')
+      return
+    }
+
+    setEnviando(true)
+    const { error: errorAuth } = await supabase.auth.signInWithPassword({
+      email: usuario.trim(),
+      password: clave,
+    })
+    setEnviando(false)
+
+    if (errorAuth) {
+      setError(
+        errorAuth.message === 'Email not confirmed'
+          ? 'Confirma tu correo antes de iniciar sesión.'
+          : 'Correo o contraseña incorrectos.'
+      )
+      return
+    }
+
+    navigate('/dashboard')
+  }
 
   return (
     <main className="login-pagina">
       <section className="login-hero">
-        
+
         <div className="login-logo">
           <img src={logo} alt="GEMA - Gestión de Equipos, Materiales y Almacén" />
         </div>
@@ -42,34 +57,34 @@ function Login() {
 
           <div className="campo">
             <label htmlFor="usuario">Usuario</label>
-            <input 
-            id="usuario" 
-            type="email" 
-            placeholder="correo@empresa.com" 
-            value={usuario}
-            onChange={(e) => { setUsuario(e.target.value); setError('') }}
+            <input
+              id="usuario"
+              type="email"
+              placeholder="correo@empresa.com"
+              value={usuario}
+              onChange={(e) => { setUsuario(e.target.value); setError('') }}
             />
           </div>
 
-        <div className="campo">
+          <div className="campo">
             <label htmlFor="clave">Contraseña</label>
-          
-          <div className='campo-clave'>
-            <input 
-              id="clave" 
-              type={verClave ? 'text' : 'password'}
-              placeholder="contraseña" 
-              value={clave}
-              onChange={(e) => { setClave(e.target.value); setError('') }}
-            />
 
-            <button
-              type="button"
-              className="btn-ojo"
-              onClick={() => setVerClave((prev) => !prev)}
-              aria-label={verClave ? 'Ocultar contraseña' : 'Mostrar contraseña'}
-            >
-              {verClave ? (
+            <div className="campo-clave">
+              <input
+                id="clave"
+                type={verClave ? 'text' : 'password'}
+                placeholder="contraseña"
+                value={clave}
+                onChange={(e) => { setClave(e.target.value); setError('') }}
+              />
+
+              <button
+                type="button"
+                className="btn-ojo"
+                onClick={() => setVerClave((prev) => !prev)}
+                aria-label={verClave ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+              >
+                {verClave ? (
                   /* Ojo tachado */
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
@@ -85,15 +100,20 @@ function Login() {
                   </svg>
                 )}
               </button>
-          </div> 
-        </div>
+            </div>
+          </div>
 
           <div className="login-acciones">
-            <button type="submit" className="btn btn-blanco">Iniciar sesión</button>
-            <button type="button" className="btn btn-borde"
-            onClick={() => navigate('/registro')}
+            <button type="submit" className="btn btn-blanco" disabled={enviando}>
+              {enviando ? 'Ingresando...' : 'Iniciar sesión'}
+            </button>
+            <button
+              type="button"
+              className="btn btn-borde"
+              onClick={() => navigate('/registro')}
             >
-              Solicitar acceso</button>
+              Solicitar acceso
+            </button>
           </div>
         </form>
 

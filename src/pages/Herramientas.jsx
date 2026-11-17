@@ -13,7 +13,7 @@ const HERRAMIENTAS = [
   { id: 9, nombre: 'Plomada', stock: 89, imagen: 'plomada.png' },
   { id: 10, nombre: 'Escaner Láser', stock: 58, imagen: 'escanerLaser3D.png' },
   { id: 11, nombre: 'GNSS RTK', stock: 67, imagen: 'gnssRtk.png' },
-  { id: 12, nombre: 'Plomada Óptica', stock: 50, imagen: 'plomadaOptica.jpg' },
+  { id: 12, nombre: 'Plomada Óptica', stock: 0, imagen: 'plomadaOptica.jpg' },
 ]
 
 function Herramientas() {
