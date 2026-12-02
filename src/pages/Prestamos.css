@@ -1,9 +1,8 @@
 .tarjeta {
-    max-width: 720px;
-    padding: 24px;
-    background: #151518;
-    border: 1px solid #26262b;
-  }
+  max-width: none;
+  width: 100%;
+  box-sizing: border-box;
+}
   
   .tarjeta label {
     display: block;
@@ -39,3 +38,40 @@
   .tarjeta input[type="date"] {
     color-scheme: dark;
   }
+
+/* ================================================
+   BOTÓN "Enviar solicitud"
+   ================================================ */
+   .btn-enviar {
+    background-color: #f58220;   /* naranja, igual que el título "OPCIONES" */
+    color: #ffffff;              /* texto blanco */
+    border: none;                /* sin borde */
+    padding: 12px 28px;          /* espacio interno: arriba/abajo y lados */
+    border-radius: 6px;          /* esquinas redondeadas */
+    font-size: 1rem;
+    font-weight: 600;            /* texto en negrita */
+    cursor: pointer;             /* la manita al pasar el mouse */
+    margin-top: 8px;             /* separa el botón del último campo */
+    transition: filter 0.2s;     /* el cambio de brillo es suave */
+  }
+  
+
+  /* Al pasar el mouse: se ve un poco más claro.
+     ":not(:disabled)" evita que cambie cuando está bloqueado. */
+     .btn-enviar:hover:not(:disabled) {
+      filter: brightness(1.1);
+    }
+    
+    /* Al navegar con teclado (Tab): muestra un contorno visible */
+    .btn-enviar:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
+    }
+    
+    /* Mientras se guarda: se ve apagado y no se puede presionar */
+    .btn-enviar:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+   

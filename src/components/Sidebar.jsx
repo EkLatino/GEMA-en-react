@@ -1,4 +1,5 @@
 import { NavLink, useNavigate } from 'react-router-dom'
+import { supabase } from '../lib/supabaseClient'
 
 const opciones = [
   { ruta: '/dashboard', texto: 'Tablero principal' },
@@ -12,7 +13,10 @@ const opciones = [
 function Sidebar() {
   const navigate = useNavigate()
 
-  const cerrarSesion = () => {
+  const cerrarSesion = async () => {
+    console.log('1. clic en cerrar sesión')
+    const { error } = await supabase.auth.signOut()
+    console.log('2. signOut terminó, error:', error)
     sessionStorage.removeItem('sesion')
     navigate('/')
   }

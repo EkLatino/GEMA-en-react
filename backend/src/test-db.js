@@ -6,4 +6,3 @@ const { rows } = await pool.query(
 console.table(rows);
 await pool.end();
 
-export default pool;

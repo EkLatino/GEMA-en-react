@@ -1,0 +1,111 @@
+/* =====================================================================
+   ESTILOS DEL TABLERO PRINCIPAL (src/pages/Dashboard.css)
+   Colores del diseño: fondo oscuro y naranja #f58220.
+   ===================================================================== */
+
+/* Separación entre los bloques del tablero */
+.tablero-bloque {
+  margin-bottom: 20px;
+}
+
+/* Título de cada bloque */
+.tablero-subtitulo {
+  margin: 0 0 16px;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------
+   VIDEO + DOS FOTOS (los tres del mismo tamaño, video en el medio)
+   --------------------------------------------------------------------- */
+
+/* Cuadrícula de columnas iguales.
+   - minmax(240px, 1fr): cada celda mide mínimo 240px y se reparte el ancho.
+   - Si no caben tres en una fila, las celdas bajan solas (sirve en celular).
+   - max-width: limita el tamaño total. Súbelo o bájalo a tu gusto.
+   - gap: la separación entre los tres (es igual entre todos). */
+   .video-layout {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);   /* tres columnas que se reparten el ancho */
+    gap: 16px;
+  }
+
+/* Las tres celdas (foto 1, video y foto 2) comparten la misma forma.
+   Para cambiarla, modifica aspect-ratio:
+     4 / 3  = ligeramente horizontal
+     1 / 1  = cuadrado
+     16 / 9 = más ancho y bajo */
+.video-contenedor,
+.video-layout img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  overflow: hidden;      /* recorta lo que sobre en las esquinas redondeadas */
+  background: #151515;
+}
+
+/* El video y las fotos llenan su celda sin deformarse.
+   "cover" recorta los bordes si hace falta. */
+.video-animado,
+.video-layout img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Columnas automáticas: cada tarjeta mide mínimo 220px.
+   Si no cabe otra, baja a la siguiente fila. */
+.funciones-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+/* Línea naranja a la izquierda para marcar cada función */
+.funcion {
+  padding: 4px 0 4px 14px;
+  border-left: 3px solid #f58220;
+}
+
+.funcion h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.funcion p {
+  margin: 0;
+  color: #b5b5b5;
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------------------
+   INFORMACIÓN DEL ALMACÉN
+   --------------------------------------------------------------------- */
+
+.info-almacen {
+  margin: 0;
+}
+
+/* Cada fila: etiqueta a la izquierda, valor a la derecha */
+.info-fila {
+  display: flex;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.info-fila:last-child {
+  border-bottom: none;
+}
+
+.info-fila dt {
+  width: 110px;          /* ancho fijo para que los valores queden alineados */
+  flex-shrink: 0;
+  color: #9a9a9a;
+}
+
+.info-fila dd {
+  margin: 0;
+}

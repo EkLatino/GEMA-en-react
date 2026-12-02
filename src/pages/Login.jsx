@@ -21,13 +21,14 @@ function Login() {
     }
 
     setEnviando(true)
-    const { error: errorAuth } = await supabase.auth.signInWithPassword({
+
+    const { data, error: errorAuth } = await supabase.auth.signInWithPassword({
       email: usuario.trim(),
       password: clave,
     })
-    setEnviando(false)
 
     if (errorAuth) {
+      setEnviando(false)
       setError(
         errorAuth.message === 'Email not confirmed'
           ? 'Confirma tu correo antes de iniciar sesión.'
@@ -36,6 +37,28 @@ function Login() {
       return
     }
 
+    // Leer el perfil del usuario que acaba de entrar
+    const { data: perfil, error: errorPerfil } = await supabase
+      .from('perfiles')
+      .select('rol, autorizado')
+      .eq('id', data.user.id)
+      .single()
+
+    setEnviando(false)
+
+    if (errorPerfil || !perfil) {
+      await supabase.auth.signOut()
+      setError('No se encontró tu perfil. Contacta al administrador.')
+      return
+    }
+
+    if (!perfil.autorizado) {
+      await supabase.auth.signOut()
+      setError('Tu cuenta aún no ha sido autorizada.')
+      return
+    }
+
+    // Por ahora ambos van a /dashboard; luego separamos
     navigate('/dashboard')
   }
 
@@ -122,7 +145,7 @@ function Login() {
           <ul className="contacto-lista">
             <li>
               <span>Correo:</span>
-              <a href="mailto:soporte@gema.com">soporte@gema.com</a>
+              <a href="mailto:almacenyequipos@gema.com">almacenyequipos@gema.com</a>
             </li>
             <li>
               <span>Teléfono:</span>

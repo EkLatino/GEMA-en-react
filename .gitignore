@@ -24,5 +24,7 @@ dist-ssr
 *.sw?
 
 # Variables de entorno (contraseñas y claves)
+# Todo archivo llamado exactamente .env, en cualquier carpeta: el de la raíz (front) y el de backend.
 .env
+# El env* aborda las variantes con sufijo: .env.local, .env.production, .env.development, etc.
 .env.*

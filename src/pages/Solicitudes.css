@@ -1,0 +1,88 @@
+/* ================================================
+   CUADRÍCULA DEL FORMULARIO
+   ================================================ */
+   .form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px 24px;
+    width: 100%;
+    max-width: none;       /* la tarjeta de fondo ocupa todo el ancho */
+    box-sizing: border-box;
+  }
+  
+  .form-grid .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  
+  .form-grid .campo input,
+  .form-grid .campo select {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  /* El select se veía sin estilo (blanco del navegador) */
+  .form-grid .campo select {
+    background: #0d0d0d;
+    color: #ffffff;
+    border: 1px solid #333;
+    border-radius: 4px;
+    padding: 12px 14px;
+    font-size: 1rem;
+    font-family: inherit;
+  }
+
+/* ================================================
+   BOTÓN "Enviar solicitud"
+   ================================================ */
+   .btn-enviar {
+    background-color: #f58220;
+    color: #ffffff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: filter 0.2s;
+  }
+  
+  .btn-enviar:hover:not(:disabled) {
+    filter: brightness(1.1);
+  }
+  
+  .btn-enviar:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+  }
+  
+  .btn-enviar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  /* ================================================
+     MENSAJES DE ERROR Y ÉXITO
+     ================================================ */
+  .mensaje-error {
+    color: #ff6b6b;
+    margin: 0;
+  }
+  
+  .mensaje-exito {
+    color: #4cd964;
+    margin: 0;
+  }
+  
+  .form-grid .btn-enviar,
+  .form-grid .mensaje-error,
+  .form-grid .mensaje-exito {
+    grid-column: 1 / -1;
+  }
+  
+  .form-grid .btn-enviar {
+    justify-self: start;
+  }
