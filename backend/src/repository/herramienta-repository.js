@@ -16,7 +16,7 @@ export async function obtenerPorId(id) {
   const { rows } = await pool.query(
     `select id,
             nombre,
-            cantidad_disponible as stock,
+            cantidad_disponible as stock
             imagen_url as imagen
        from herramientas
       where id = $1 and activa = true`,
