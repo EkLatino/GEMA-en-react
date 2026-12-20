@@ -4,6 +4,7 @@ import cors from 'cors'         // permite que el frontend (otro puerto) llame a
 import dotenv from 'dotenv'     // lee el archivo .env
 import { verificarToken, soloRol } from './middleware/auth.js'
 import solicitudesRoutes from './routes/solicitudes.routes.js'
+import herramientasRoutes from './routes/herramientas.routes.js'
 
 // Carga las variables del .env (PORT, URL_DATABASE) en process.env
 dotenv.config()
@@ -36,6 +37,7 @@ app.get('/api/yo', verificarToken, (req, res) => {
   })
 
 app.use('/api/solicitudes', solicitudesRoutes)
+app.use('/api/herramientas', herramientasRoutes)
 
 // ===== ARRANCAR EL SERVIDOR =====
 const PORT = process.env.PORT || 3000

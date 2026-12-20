@@ -1,5 +1,5 @@
 import { NavLink, useNavigate } from 'react-router-dom'
-import { supabase } from '../lib/supabaseClient'
+import { supabase } from "../lib/supabaseClient"
 
 const opciones = [
   { ruta: '/dashboard', texto: 'Tablero principal' },
